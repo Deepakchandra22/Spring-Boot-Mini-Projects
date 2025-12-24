@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="htts://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users List</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+	<title>Edit User</title>
+</head>
+<body>
+   <form th:action="@{/save}" th:object="${user}" method="get">
+<!--      <h1 th:text="${user != null ? 'Edit User' : 'Add New User :'edit'}"></h1>
+-->        <table class="table table-bordered">
+			
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>DOB</th>
+					<th>Gender</th>
+					<th>Qualification</th>
+					<th>Hobbies</th>
+					<th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="user : ${users}">
+                    <td th:text="${user.Id}"></td>
+                    <td th:text="${user.Name}"></td>
+                    <td th:text="${user.Dob}"></td>
+                    <td th:text="${user.Gender}"></td>
+                    <td th:text="${user.Qlfy}"></td>
+                    <td th:text="${user.Hb}"></td>
+					<td>
+						<a th:href="@{/user/edit/{id}(id=${user.Id})}">Edit</a>
+						<a th:href="@{/delete/{id}(id=${user.id})}" onclick="return confirm('Are you sure you want to delete this user?')">Delete</a>	
+					</td>
+                </tr>
+            </tbody>
+			<br>
+			    <a href="/welcome">Go to Welcome Page</a>
+			<br>
+			<a href="/">Add New User</a>
+        </table>
+</form>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="htts://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Edit User</title>
+	<!-- Latest compiled and minified CSS -->
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+	<!-- jQuery library -->
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+	<!-- Latest compiled JavaScript -->
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</head>
+
+<body>
+	<!--<h1 th:text="${user.id == null ? 'Add New User' : 'Edit User'}"></h1>-->
+	<div class="card " style="width:660px;margin:auto;margin-top:150px">
+		<h2 class="bg-dark text-light card-header">Edit From</h2>
+		<form th:action="@{/user/edit/{id}(id=${user.id})}" method="post">
+			<input type="hidden" th:field="*{id}" />
+			<table class="table table-hover table-striped">
+				<tr>
+					<td>
+						<label for="id">Id</label>
+						<input type="text" th:value="${user.id}" name="id" readonly>
+					</td>
+					<td>
+						<label for="name">Name:</label>
+						<input type="text" id="name" th:field="*{user.name}" required />
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<label for="dob">DOB</label>
+						<input type="date" id="dob" th:field="*{user.dob}" required />
+					</td>
+
+					<td>
+						<label for="gender">Gender</label>
+						<input type="radio" name="gender" value="male" th:field="*{user.gender}" required>Male
+						<input type="radio" name="gender" value="Female" th:field="*{user.gender}" required>Female
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<label for="qlfy">Qualification</label>
+						<select name="qlfy">
+							<option value="B.tech" th:field="*{user.qlfy}" required> B.tech </option>
+							<option value="B.com" th:field="*{user.qlfy}" required> B.Com </option>
+							<option value="B.A" th:field="*{user.qlfy}" required> B.A </option>
+							<option value="Medico" th:field="*{user.qlfy}" required> Medico </option>
+					</td>
+
+					<td>
+						<label for="hb">Hobbies</label>
+						<input type="checkbox" name="hb" value="Reading" th:field="*{user.hb}">Reading
+						<input type="checkbox" name="hb" value="Web Series" th:field="*{user.hb}">Web series
+						<input type="checkbox" name="hb" value="Cricket" th:field="*{user.hb}">Cricket
+						<input type="checkbox" name="hb" value="Travel" th:field="*{user.hb}">Travel
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<button type="submit" class="btn btn-secondary btn-lg btw">Update User</button>
+					</td>
+				</tr>
+		</form>
+
+		<br>
+		<a href="/user">Back to User List</a>
+</body>
+
+</html>

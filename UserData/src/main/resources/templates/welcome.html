@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="htts://www.thymeleaf.org">
+	<head>
+	<meta charset="ISO-8859-1">
+	<title>Welcome </title>
+	<!-- Latest compiled and minified CSS -->
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+	<!-- jQuery library -->
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+	<!-- Latest compiled JavaScript -->
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script></head>
+	<body>
+		<div class="card " style="width:660px;margin:auto;margin-top:150px">
+	<h2 class ="bg-primary text-light card-header">Welcome User,Latest Entry... </h2>
+	<table class="table table-hover table-striped">
+		
+		<h2 th:text="${message}"></h2>
+	<tr>
+	<td><h5>Name:</h5></td>
+	<td th:text="${Name}">
+   </td>
+   </tr>
+   <tr>
+	<td><h5></h5>DOB:</h6></td>
+	<td th:text="${Dob}">
+	</td>
+	</tr>
+	<tr>
+	<td><h5>Gender:</h5></td>
+	<td th:text="${Gender}">
+	</td>
+	</tr>
+	<tr>
+	<td><h5>Qualification:</h5></td>
+	<td th:text="${qlfy}">
+	</td>
+	</tr>
+	<tr>
+	<td><h5>Hobbies :</h5></td>
+	<td th:text="${hb}">
+	</td>
+		</tr>
+	<tr>
+		<td>
+			<a href="/user">Go to User List</a>
+		</td>
+	</tr>
+	</table>
+	</body>
+	</html>

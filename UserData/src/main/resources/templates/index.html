@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="UTF-8">
+	<title>Registration Form</title>
+	<!-- Latest compiled and minified CSS -->
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+	<!-- jQuery library -->
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+	<!-- Latest compiled JavaScript -->
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+	<style>
+		.b {
+			background-image: url('bg.jpg');
+			background-size:cover;
+			background-repeat:no-repeat;
+			background-position:unset;
+			height: 100%;
+			width: 100%;
+			}
+			
+		.btw{
+			background-image: url('images.jpg') ;
+		}
+		
+	</style>
+</head>
+<body class="b bs-warning-border-subtle">
+	<div class="card " style="width:660px;margin:auto;margin-top:150px">
+	<h2 class ="bg-dark text-light card-header">Registration Form</h2>
+	<form class="form" action="welcome" method="get">
+	  <table class="table table-hover table-striped">
+	  <tr>
+	  <td>Name</td>
+	  <td><input type="text" name="name" required></td>
+	   </tr>
+	   <tr>
+	   <td>DOB</td>
+	   <td><input type="date" name="dob" required></td>
+	   </tr>
+	   <tr>
+	   <td>Gender</td>
+	   <td>
+	   <input type="radio" name="gender" value="male" required>Male
+	   <input type="radio" name="gender" value="Female" required>Female
+	   </td>
+	   </tr>
+	   <tr>
+	   <td>Qualification</td>
+	   <td>
+	   <select name ="qlfy">
+	   <option value="" selected="selected" required> Select </option>
+	   <option value="B.tech" required> B.tech </option>
+	   <option value="B.com" required> B.Com </option>
+	   <option value="B.A" required> B.A </option>
+	   <option value="Medico" required> Medico </option>
+	   </select>
+	   </td>
+	   </tr>
+	   <tr>
+	   <td>Hobbies</td>
+	   <td>
+	   <input type = "checkbox" name="hb" value="Reading">Reading
+	   <input type = "checkbox" name="hb" value="Web Series">Web series
+	   <input type = "checkbox" name="hb" value="Cricket">Cricket
+	   <input type = "checkbox" name="hb" value="Travel">Travel
+	   </td>
+	   </tr>
+	   <tr>
+	   <td><button type="submit" class="btn btn-secondary btn-lg btw">Submit </button></td>
+	   <td><a href="/user">Back to User List</a></td>
+	   </tr>
+	   
+	</table>
+	</div>
+</body>
+</html>
